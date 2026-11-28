@@ -11,14 +11,11 @@ const typewriterTexts = [
     "Coding Instructor"
 ];
 
-let textIndex = 0;
-let charIndex = 0;
-let isDeleting = false;
+let textIndex = 0, charIndex = 0, isDeleting = false;
 const typewriterEl = document.getElementById("typewriter");
 
 function typewrite() {
     const currentText = typewriterTexts[textIndex];
-
     if (isDeleting) {
         typewriterEl.textContent = currentText.substring(0, charIndex - 1);
         charIndex--;
@@ -26,68 +23,51 @@ function typewrite() {
         typewriterEl.textContent = currentText.substring(0, charIndex + 1);
         charIndex++;
     }
-
     let speed = isDeleting ? 40 : 80;
-
     if (!isDeleting && charIndex === currentText.length) {
-        speed = 2000; // Pause at end
-        isDeleting = true;
+        speed = 2000; isDeleting = true;
     } else if (isDeleting && charIndex === 0) {
         isDeleting = false;
         textIndex = (textIndex + 1) % typewriterTexts.length;
         speed = 400;
     }
-
     setTimeout(typewrite, speed);
 }
-
 typewrite();
 
-// --- Navbar Scroll Effect ---
+// --- Navbar Scroll ---
 const navbar = document.getElementById("navbar");
-
 window.addEventListener("scroll", () => {
-    if (window.scrollY > 50) {
-        navbar.classList.add("scrolled");
-    } else {
-        navbar.classList.remove("scrolled");
-    }
+    navbar.classList.toggle("scrolled", window.scrollY > 50);
 });
 
 // --- Active Nav Link ---
 const sections = document.querySelectorAll("section[id]");
 const navLinks = document.querySelectorAll(".nav-link");
-
 function updateActiveLink() {
     const scrollPos = window.scrollY + 120;
-
-    sections.forEach((section) => {
+    sections.forEach(section => {
         const top = section.offsetTop;
         const height = section.offsetHeight;
         const id = section.getAttribute("id");
-
         if (scrollPos >= top && scrollPos < top + height) {
-            navLinks.forEach((link) => link.classList.remove("active"));
-            const activeLink = document.querySelector(`.nav-link[href="#${id}"]`);
-            if (activeLink) activeLink.classList.add("active");
+            navLinks.forEach(l => l.classList.remove("active"));
+            const active = document.querySelector(`.nav-link[href="#${id}"]`);
+            if (active) active.classList.add("active");
         }
     });
 }
-
 window.addEventListener("scroll", updateActiveLink);
 updateActiveLink();
 
-// --- Mobile Nav Toggle ---
+// --- Mobile Nav ---
 const navToggle = document.getElementById("navToggle");
 const navMenu = document.getElementById("navMenu");
-
 navToggle.addEventListener("click", () => {
     navToggle.classList.toggle("active");
     navMenu.classList.toggle("active");
 });
-
-// Close menu on link click
-navLinks.forEach((link) => {
+navLinks.forEach(link => {
     link.addEventListener("click", () => {
         navToggle.classList.remove("active");
         navMenu.classList.remove("active");
@@ -95,30 +75,21 @@ navLinks.forEach((link) => {
 });
 
 // --- Scroll Animations ---
-const animateElements = document.querySelectorAll(
-    ".section-title, .about-grid, .skills-section, .timeline-item, .project-card, .research-card, .cert-card, .volunteer-card, .contact-cards"
+const animateEls = document.querySelectorAll(
+    ".section-title, .about-grid, .skills-wrap, .tl-item, .proj-card, .research-card, .cert-card, .vol-card, .contact-cards"
 );
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add("animate-in");
+    });
+}, { threshold: 0.08, rootMargin: "0px 0px -40px 0px" });
+animateEls.forEach(el => observer.observe(el));
 
-const observer = new IntersectionObserver(
-    (entries) => {
-        entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add("animate-in");
-            }
-        });
-    },
-    { threshold: 0.1, rootMargin: "0px 0px -50px 0px" }
-);
-
-animateElements.forEach((el) => observer.observe(el));
-
-// --- Smooth scroll for all anchor links ---
-document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-    anchor.addEventListener("click", function (e) {
+// --- Smooth Scroll ---
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener("click", function(e) {
         e.preventDefault();
         const target = document.querySelector(this.getAttribute("href"));
-        if (target) {
-            target.scrollIntoView({ behavior: "smooth" });
-        }
+        if (target) target.scrollIntoView({ behavior: "smooth" });
     });
 });
