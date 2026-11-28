@@ -5,9 +5,9 @@
 // --- Typewriter Effect ---
 const typewriterTexts = [
     "Product Manager",
-    "Software Engineer",
+    "AI Developer",
     "AI/ML Engineer",
-    "AI Agents Builder",
+    "Software Engineer",
     "Coding Instructor"
 ];
 
