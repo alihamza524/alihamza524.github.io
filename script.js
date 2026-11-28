@@ -4,11 +4,11 @@
 
 // --- Typewriter Effect ---
 const typewriterTexts = [
-    "AI Developer",
-    "Machine Learning Engineer",
+    "Product Manager",
+    "Software Engineer",
+    "AI/ML Engineer",
     "AI Agents Builder",
-    "Coding Instructor",
-    "CS Graduate"
+    "Coding Instructor"
 ];
 
 let textIndex = 0;
